@@ -137,7 +137,7 @@ document.querySelectorAll('.mode-toggle').forEach(b=>b.setAttribute('aria-expand
 
 document.querySelectorAll('.mode-toggle').forEach(btn=>btn.addEventListener('click',e=>{
 e.stopPropagation();
-let menu=$(btn.getAttribute('aria-controls'));
+const menu = document.querySelector(`#${btn.getAttribute('aria-controls')}`);
 let open=menu.classList.contains('open');
 closeMenus();
 if(!open) {

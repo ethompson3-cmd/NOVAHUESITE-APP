@@ -71,6 +71,43 @@
 <h1>Welcome to Nova Hue.</h1>
 <p class="intro">A versatile space for cosmetologists to learn new skills, grow their business, and book more clients.</p>
 <button class="button" id="get-started" type="button">Get started</button>
+ <main>
+<header>
+<span class="brand">NovaHue</span>
+<h1>Color Swatch Board</h1>
+</header>
+
+<section class="editor" aria-label="Shade selection">
+<div class="controls">
+<label for="brand">Color line</label>
+<select id="brand"></select>
+
+<label for="shade">Shade</label>
+<select id="shade"></select>
+
+<a id="chart" target="_blank" rel="noopener">
+View official shade chart ↗
+</a>
+
+<button id="add" type="button">Add to Palette</button>
+</div>
+
+<figure>
+<div id="preview" class="sample"></div>
+<figcaption>
+<strong id="caption"></strong>
+<small>Approximate screen color</small>
+</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="palette-title">
+<h2 id="palette-title">My palette</h2>
+<p id="status" role="status">Choose a shade to start your palette.</p>
+<ul id="palette"></ul>
+</section>
+</main>
+ 
 </main>
 
 <div class="panel-backdrop" id="backdrop" hidden>

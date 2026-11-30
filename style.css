@@ -923,6 +923,36 @@ color: #ffffff;
 .about-footer {
 color: #28123f;
 }
+/* Popup and swatch accessibility fixes */
+
+.panel-backdrop {
+z-index: 10000;
+}
+
+.panel-backdrop.open {
+display: flex;
+}
+
+#calculator-swatch-board select {
+width: 100%;
+min-height: 44px;
+font-size: 16px;
+padding: 10px 12px;
+background-color: #ffffff;
+color: #28123f;
+border: 2px solid #a78bd8;
+border-radius: 8px;
+}
+
+#calculator-swatch-board option {
+background-color: #ffffff;
+color: #28123f;
+}
+
+.about-footer {
+background-color: #211433;
+color: #ffffff;
+}
 
 
 

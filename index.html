@@ -652,8 +652,11 @@ $('cash-form').onsubmit=e=>{
 e.preventDefault();
 let total=[100,50,20,10,5,1].reduce((a,n)=>a+n*Math.max(0,Number($(`bill-${n}`).value)||0),0)
 +[.25,.10,.05,.01].reduce((a,n,i)=>a+n*Math.max(0,Number($(`coin-${i}`).value)||0),0);
-$('cash-total').
-<script>
+$('cash-total').textContent = 'Total: $' + total.toFixed(2);
+};
+});
+}
+
 'use strict';
 
 // Homework 7: the preview colors are screen approximations.

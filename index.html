@@ -701,7 +701,17 @@ $('store-status-btn').innerHTML = isOpen
 ? '🔴 <span id="status-text">CLOSED</span>'
 : '🟢 <span id="status-text">OPEN</span>';
 });
+// Open features from Features page links
+function openFeatureFromHash() {
+const name = window.location.hash.slice(1);
 
+if (Object.hasOwn(features, name)) {
+features[name]();
+}
+}
+
+window.addEventListener('hashchange', openFeatureFromHash);
+openFeatureFromHash();
 </script>
 </body>
 </html>

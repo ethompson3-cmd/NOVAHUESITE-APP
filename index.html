@@ -6,24 +6,40 @@
 <title>Nova Hue | Capture Your Prism</title>
 <link rel="stylesheet" href="style.css">
 <meta name="description" content="Nova Hue helps cosmetologists manage appointments, explore hair color tools, organize salon operations, and grow their skills.">
+<style>
+#swatch-board #preview {
+width: min(16rem, 100%);
+height: 4rem;
+border: 1px solid currentColor;
+border-radius: .5rem;
+}
+#swatch-board .palette-chip {
+display: inline-block;
+width: 1.5rem;
+height: 1.5rem;
+margin-right: .6rem;
+border: 1px solid currentColor;
+border-radius: .3rem;
+vertical-align: middle;
+}
+#swatch-board #palette li { margin-block: .65rem; }
+#swatch-board #palette button { margin-left: .65rem; }
+#swatch-heading, #palette-title { color: inherit; }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
-
 <header>
 <button class="status-button" id="store-status-btn" type="button">🟢 <span id="status-text">OPEN</span></button>
-
 <a class="brand" href="index.html">Nova Hue</a>
 <div class="tagline">
 <button id="open-gallery" type="button">Capture Your Prism</button>
 </div>
-
 <nav class="page-nav" aria-label="Site pages">
 <a href="index.html" aria-current="page">Home</a>
 <a href="features.html">Features</a>
-<a href="about.html"> About / Contact </a>
+<a href="about.html">About / Contact</a>
 </nav>
-
 <nav class="modes-container" aria-label="Feature menus">
 <div class="mode-item">
 <button class="mode-toggle" type="button" aria-expanded="false" aria-controls="client-dropdown">Client ▾</button>
@@ -33,21 +49,19 @@
 <button data-feature="gallery">📷 Photo Gallery</button>
 </div>
 </div>
-
 <div class="mode-item">
 <button class="mode-toggle" type="button" aria-expanded="false" aria-controls="stylist-dropdown">Stylist ▾</button>
 <div class="dropdown" id="stylist-dropdown">
-<button data-feature="booking">🗓️ Appointment Booking & Scheduling</button>
+<button data-feature="booking">🗓️ Appointment Booking &amp; Scheduling</button>
 <button data-feature="calculator">🧪 Hair Color Formula Calculator</button>
 <button data-feature="scanner">🔍 Ingredient Scanner</button>
-<button data-feature="records">👥 Client Records & Management</button>
+<button data-feature="records">👥 Client Records &amp; Management</button>
 <button data-feature="inventory">📦 Inventory Tracking</button>
 <button data-feature="education">📚 Stylist Education</button>
 <button data-feature="feed">🌈 Prism Feed</button>
 <button data-feature="cash">💵 Cash Counter</button>
 </div>
 </div>
-
 <div class="mode-item">
 <button class="mode-toggle" type="button" aria-expanded="false" aria-controls="manager-dropdown">Manager ▾</button>
 <div class="dropdown" id="manager-dropdown">
@@ -59,7 +73,7 @@
 <button data-feature="cash">💵 Cash Counter</button>
 <button data-feature="calculator">🧪 Hair Color Formula Calculator</button>
 <button data-feature="scanner">🔍 Ingredient Scanner</button>
-<button data-feature="records">👥 Client Records & Management</button>
+<button data-feature="records">👥 Client Records &amp; Management</button>
 <button data-feature="education">📚 Stylist Education</button>
 </div>
 </div>
@@ -71,63 +85,51 @@
 <h1>Welcome to Nova Hue.</h1>
 <p class="intro">A versatile space for cosmetologists to learn new skills, grow their business, and book more clients.</p>
 <button class="button" id="get-started" type="button">Get started</button>
- <main>
+
+<section id="swatch-board" aria-labelledby="swatch-heading">
 <header>
 <span class="brand">NovaHue</span>
-<h1>Color Swatch Board</h1>
+<h2 id="swatch-heading">Color Swatch Board</h2>
 </header>
-
 <section class="editor" aria-label="Shade selection">
 <div class="controls">
 <label for="brand">Color line</label>
 <select id="brand"></select>
-
 <label for="shade">Shade</label>
 <select id="shade"></select>
-
-<a id="chart" target="_blank" rel="noopener">
-View official shade chart ↗
-</a>
-
+<a id="chart" target="_blank" rel="noopener">View official shade chart ↗</a>
 <button id="add" type="button">Add to Palette</button>
 </div>
-
 <figure>
-<div id="preview" class="sample"></div>
+<div id="preview" class="sample" aria-hidden="true"></div>
 <figcaption>
 <strong id="caption"></strong>
 <small>Approximate screen color</small>
 </figcaption>
 </figure>
 </section>
-
 <section aria-labelledby="palette-title">
-<h2 id="palette-title">My palette</h2>
+<h3 id="palette-title">My palette</h3>
 <p id="status" role="status">Choose a shade to start your palette.</p>
 <ul id="palette"></ul>
 </section>
-</main>
- 
+</section>
 </main>
 
 <div class="panel-backdrop" id="backdrop" hidden>
 <section class="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title" tabindex="-1">
 <button class="close" id="close-panel" type="button" aria-label="Close dialog">✕</button>
-<h2 id="panel-title"> Nova Hue Feature</h2>
+<h2 id="panel-title">Nova Hue Feature</h2>
 <div id="panel-body"></div>
 </section>
 </div>
-
 <script>
 'use strict';
-
 // Local browser demo only: do not store real client health,
 // payment, or private employee data here.
-
 const $ = id => document.getElementById(id);
 const backdrop = $('backdrop');
 const body = $('panel-body');
-
 const keys = {
 booking: 'novahue-demo-bookings',
 inventory: 'novahue-demo-inventory',
@@ -198,16 +200,17 @@ const items=[...backdrop.querySelectorAll('button,input,select,textarea,a[href],
 if(items.length) {
 let first=items[0],last=items[items.length-1];
 if(e.shiftKey && document.activeElement===first) {
-e.preventDefault();last.focus();
+e.preventDefault();
+last.focus();
 } else if(!e.shiftKey && document.activeElement===last) {
-e.preventDefault();first.focus();
+e.preventDefault();
+first.focus();
 }
 }
 }
 });
 
 let returnFocus=null;
-
 function openPanel(title,markup,setup) {
 returnFocus=document.activeElement;
 closeMenus();
@@ -249,7 +252,6 @@ save(k,a);
 rerender();
 });
 }
-
 function booking() {
 const render=()=>openPanel('Appointment Booking',`
 <p class="note">Demo bookings are stored only in this browser. They do not reserve a real appointment.</p>
@@ -357,8 +359,7 @@ $('calc-result').textContent=c>0&&r>0?
 };
 });
 }
-
-function scanner() {
+ function scanner() {
 openPanel('Ingredient Scanner',`
 <p class="note">This is a manual ingredient search demo, not a verified product barcode scanner or safety assessment.</p>
 ${field('Paste an ingredient list','ingredient-list')}
@@ -443,7 +444,6 @@ a.download=name;
 a.click();
 setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-
 function taxes() {
 const render=()=>openPanel('Tax Information — Expense Tracker',`
 <p class="note">Demo bookkeeping only, not tax advice. Do not enter sensitive financial or taxpayer information.</p>
@@ -494,52 +494,99 @@ $('cash-form').onsubmit=e=>{
 e.preventDefault();
 let total=[100,50,20,10,5,1].reduce((a,n)=>a+n*Math.max(0,Number($(`bill-${n}`).value)||0),0)
 +[.25,.10,.05,.01].reduce((a,n,i)=>a+n*Math.max(0,Number($(`coin-${i}`).value)||0),0);
-$('cash-total').textContent=`Total cash: $${total.toFixed(2)}`;
+$('cash-total').
+<script>
+'use strict';
+
+// Homework 7: the preview colors are screen approximations.
+const colorLines = {
+'Redken Shades EQ': {
+chart: 'https://www.redkenpro.com/education/shade-charts',
+shades: [
+{ code: '09V', name: 'Platinum Ice', color: '#dfd5ce' },
+{ code: '09N', name: 'Café au Lait', color: '#cdb69b' },
+{ code: '08N', name: 'Mojave', color: '#b69a80' },
+{ code: '07N', name: 'Mirage', color: '#9d8068' }
+]
+},
+'Joico LumiShine Demi-Liquid': {
+chart: 'https://www.joico.com/wp-content/uploads/2024/09/lumishine-swatch-chart.pdf',
+shades: [
+{ code: '9NV', name: 'Natural Violet', color: '#cbbdb3' },
+{ code: '6NC', name: 'Natural Copper', color: '#976349' },
+{ code: '6NG', name: 'Natural Gold', color: '#967552' },
+{ code: '10NWB', name: 'Natural Warm Beige', color: '#e4cfb5' }
+]
+}
 };
+
+const brandSelect = document.getElementById('brand');
+const shadeSelect = document.getElementById('shade');
+const paletteList = document.getElementById('palette');
+const addSwatchButton = document.getElementById('add');
+const paletteStatus = document.getElementById('status');
+
+function selectedShade() {
+return colorLines[brandSelect.value].shades[shadeSelect.selectedIndex];
+}
+
+function previewShade() {
+const shade = selectedShade();
+document.getElementById('preview').style.backgroundColor = shade.color;
+document.getElementById('caption').textContent = `${shade.code} · ${shade.name}`;
+}
+
+function populateShades() {
+const colorLine = colorLines[brandSelect.value];
+shadeSelect.replaceChildren();
+
+for (const shade of colorLine.shades) {
+shadeSelect.add(new Option(`${shade.code} · ${shade.name}`, shade.code));
+}
+
+document.getElementById('chart').href = colorLine.chart;
+previewShade();
+}
+
+function announcePalette(action) {
+const count = paletteList.children.length;
+const unit = count === 1 ? 'swatch' : 'swatches';
+paletteStatus.textContent = `${action} Palette contains ${count} ${unit}.`;
+}
+
+for (const brandName of Object.keys(colorLines)) {
+brandSelect.add(new Option(brandName, brandName));
+}
+
+brandSelect.addEventListener('input', populateShades);
+shadeSelect.addEventListener('input', previewShade);
+populateShades();
+
+addSwatchButton.addEventListener('click', () => {
+const shade = selectedShade();
+const label = `${brandSelect.value} — ${shade.code} · ${shade.name}`;
+
+const item = document.createElement('li');
+const chip = document.createElement('span');
+chip.className = 'palette-chip';
+chip.style.backgroundColor = shade.color;
+chip.setAttribute('aria-hidden', 'true');
+
+const removeButton = document.createElement('button');
+removeButton.type = 'button';
+removeButton.textContent = 'Remove';
+removeButton.setAttribute('aria-label', `Remove ${label}`);
+
+removeButton.addEventListener('click', () => {
+item.remove();
+announcePalette(`Removed ${label}.`);
+addSwatchButton.focus();
 });
-}
 
-const features={
-booking,
-client,
-gallery,
-calculator,
-scanner,
-records:()=>genericRecords('records','Client Records — Demo',['Fictional client name','Non-sensitive service note']),
-inventory:()=>genericRecords('inventory','Inventory Tracking',['Product name','Quantity']),
-education,
-feed,
-schedule:()=>genericRecords('schedule','Employee Scheduling',['Fictional employee name','Shift date (YYYY-MM-DD)','Shift time']),
-employees:()=>genericRecords('employees','Employee Information',['Fictional employee name','Role']),
-taxes,
-reports,
-cash
-};
-
-document.querySelectorAll('[data-feature]').forEach(b=>
-b.addEventListener('click',()=>features[b.dataset.feature]())
-);
-
-$('open-gallery').onclick=gallery;
-$('get-started').onclick=booking;
-
-let isOpen=true;
-$('store-status-btn').onclick=()=>{
-isOpen=!isOpen;
-$('status-text').textContent=isOpen?'OPEN':'CLOSED';
-$('store-status-btn').firstChild.textContent=isOpen?'🟢 ':'🔴 ';
-};
-  function openFeatureFromHash() {
-const key = decodeURIComponent(window.location.hash.slice(1));
-
-if (Object.prototype.hasOwnProperty.call(features, key)) {
-features[key]();
-}
-}
-
-window.addEventListener('hashchange', openFeatureFromHash);
-openFeatureFromHash();
-
+item.append(chip, document.createTextNode(label), removeButton);
+paletteList.appendChild(item);
+announcePalette(`Added ${label}.`);
+});
 </script>
 </body>
 </html>

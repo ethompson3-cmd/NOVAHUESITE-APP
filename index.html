@@ -86,34 +86,7 @@ vertical-align: middle;
 <p class="intro">A versatile space for cosmetologists to learn new skills, grow their business, and book more clients.</p>
 <button class="button" id="get-started" type="button">Get started</button>
 
-<section id="swatch-board" aria-labelledby="swatch-heading">
-<header>
-<span class="brand">NovaHue</span>
-<h2 id="swatch-heading">Color Swatch Board</h2>
-</header>
-<section class="editor" aria-label="Shade selection">
-<div class="controls">
-<label for="brand">Color line</label>
-<select id="brand"></select>
-<label for="shade">Shade</label>
-<select id="shade"></select>
-<a id="chart" target="_blank" rel="noopener">View official shade chart ↗</a>
-<button id="add" type="button">Add to Palette</button>
-</div>
-<figure>
-<div id="preview" class="sample" aria-hidden="true"></div>
-<figcaption>
-<strong id="caption"></strong>
-<small>Approximate screen color</small>
-</figcaption>
-</figure>
-</section>
-<section aria-labelledby="palette-title">
-<h3 id="palette-title">My palette</h3>
-<p id="status" role="status">Choose a shade to start your palette.</p>
-<ul id="palette"></ul>
-</section>
-</section>
+
 </main>
 
 <div class="panel-backdrop" id="backdrop" hidden>
@@ -659,95 +632,76 @@ $('cash-total').textContent = 'Total: $' + total.toFixed(2);
 
 'use strict';
 
-// Homework 7: the preview colors are screen approximations.
-const colorLines = {
-'Redken Shades EQ': {
-chart: 'https://www.redkenpro.com/education/shade-charts',
-shades: [
-{ code: '09V', name: 'Platinum Ice', color: '#dfd5ce' },
-{ code: '09N', name: 'Café au Lait', color: '#cdb69b' },
-{ code: '08N', name: 'Mojave', color: '#b69a80' },
-{ code: '07N', name: 'Mirage', color: '#9d8068' }
-]
-},
-'Joico LumiShine Demi-Liquid': {
-chart: 'https://www.joico.com/wp-content/uploads/2024/09/lumishine-swatch-chart.pdf',
-shades: [
-{ code: '9NV', name: 'Natural Violet', color: '#cbbdb3' },
-{ code: '6NC', name: 'Natural Copper', color: '#976349' },
-{ code: '6NG', name: 'Natural Gold', color: '#967552' },
-{ code: '10NWB', name: 'Natural Warm Beige', color: '#e4cfb5' }
-]
-}
+// Nova Hue Feature Navigation
+const features = {
+booking: booking,
+client: client,
+gallery: gallery,
+calculator: calculator,
+scanner: scanner,
+records: () => genericRecords(
+'records',
+'Client Records',
+['Client Name', 'Service', 'Notes']
+),
+inventory: () => genericRecords(
+'inventory',
+'Inventory Tracking',
+['Product', 'Quantity']
+),
+education: education,
+feed: feed,
+cash: cash,
+schedule: () => genericRecords(
+'schedule',
+'Employee Scheduling',
+['Employee', 'Date', 'Shift']
+),
+employees: () => genericRecords(
+'employees',
+'Employee Information',
+['Employee Name', 'Position']
+),
+taxes: taxes,
+reports: reports
 };
 
-const brandSelect = document.getElementById('brand');
-const shadeSelect = document.getElementById('shade');
-const paletteList = document.getElementById('palette');
-const addSwatchButton = document.getElementById('add');
-const paletteStatus = document.getElementById('status');
-
-function selectedShade() {
-return colorLines[brandSelect.value].shades[shadeSelect.selectedIndex];
-}
-
-function previewShade() {
-const shade = selectedShade();
-document.getElementById('preview').style.backgroundColor = shade.color;
-document.getElementById('caption').textContent = `${shade.code} · ${shade.name}`;
-}
-
-function populateShades() {
-const colorLine = colorLines[brandSelect.value];
-shadeSelect.replaceChildren();
-
-for (const shade of colorLine.shades) {
-shadeSelect.add(new Option(`${shade.code} · ${shade.name}`, shade.code));
-}
-
-document.getElementById('chart').href = colorLine.chart;
-previewShade();
-}
-
-function announcePalette(action) {
-const count = paletteList.children.length;
-const unit = count === 1 ? 'swatch' : 'swatches';
-paletteStatus.textContent = `${action} Palette contains ${count} ${unit}.`;
-}
-
-for (const brandName of Object.keys(colorLines)) {
-brandSelect.add(new Option(brandName, brandName));
-}
-
-brandSelect.addEventListener('input', populateShades);
-shadeSelect.addEventListener('input', previewShade);
-populateShades();
-
-addSwatchButton.addEventListener('click', () => {
-const shade = selectedShade();
-const label = `${brandSelect.value} — ${shade.code} · ${shade.name}`;
-
-const item = document.createElement('li');
-const chip = document.createElement('span');
-chip.className = 'palette-chip';
-chip.style.backgroundColor = shade.color;
-chip.setAttribute('aria-hidden', 'true');
-
-const removeButton = document.createElement('button');
-removeButton.type = 'button';
-removeButton.textContent = 'Remove';
-removeButton.setAttribute('aria-label', `Remove ${label}`);
-
-removeButton.addEventListener('click', () => {
-item.remove();
-announcePalette(`Removed ${label}.`);
-addSwatchButton.focus();
+document.querySelectorAll('[data-feature]').forEach(button => {
+button.addEventListener('click', () => {
+const feature = features[button.dataset.feature];
+if (feature) feature();
+});
 });
 
-item.append(chip, document.createTextNode(label), removeButton);
-paletteList.appendChild(item);
-announcePalette(`Added ${label}.`);
+$('open-gallery').addEventListener('click', gallery);
+
+$('get-started').addEventListener('click', () => {
+openPanel('Get Started', `
+<p>Choose how you want to use Nova Hue.</p>
+<button class="primary" id="start-client">
+Client
+</button>
+<button class="primary" id="start-stylist">
+Stylist
+</button>
+<button class="primary" id="start-manager">
+Manager
+</button>
+`, () => {
+$('start-client').onclick = booking;
+$('start-stylist').onclick = calculator;
+$('start-manager').onclick = reports;
 });
+});
+
+$('store-status-btn').addEventListener('click', () => {
+const status = $('status-text');
+const isOpen = status.textContent.trim() === 'OPEN';
+$('store-status-btn').innerHTML = isOpen
+? '🔴 <span id="status-text">CLOSED</span>'
+: '🟢 <span id="status-text">OPEN</span>';
+});
+
 </script>
 </body>
 </html>

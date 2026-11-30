@@ -337,28 +337,186 @@ $('photo-feedback').textContent=count?`${count} photo(s) selected.`:'No photos s
 };
 });
 }
-
 function calculator() {
-openPanel('Hair Color Formula Calculator',`
-<p class="note">Mixing math only. Always follow the specific manufacturer's directions and safety guidance.</p>
-${field('Color amount (grams)','color-g','number')}
-${field('Developer ratio (parts developer per 1 part color)','dev-ratio','number')}
-<button class="primary" id="calculate">Calculate</button>
+openPanel('Hair Color Formula Calculator', `
+<p class="note">Mixing math only. Always follow manufacturer directions.</p>
+${field('Color amount (grams)', 'color-g', 'number')}
+${field('Developer ratio', 'dev-ratio', 'number')}
+<button class="primary" id="calculate" type="button">Calculate</button>
 <p id="calc-result" role="status"></p>
-`,()=>{
-$('color-g').min='0.01';
-$('color-g').step='any';
-$('dev-ratio').min='0.01';
-$('dev-ratio').step='any';
-$('dev-ratio').value='2';
-$('calculate').onclick=()=>{
-let c=Number($('color-g').value),r=Number($('dev-ratio').value);
-$('calc-result').textContent=c>0&&r>0?
-`Use ${c.toFixed(1)} g color + ${(c*r).toFixed(1)} g developer = ${(c*(1+r)).toFixed(1)} g total.`:
-'Enter positive numbers for both fields.';
+
+<section id="calculator-swatch-board">
+<h3>Color Swatch Board</h3>
+
+<label for="swatch-brand">Color line</label>
+<select id="swatch-brand" style="width:100%; min-height:44px; font-size:16px; background:white; color:#32135d;">
+</select>
+
+<label for="swatch-shade">Shade</label>
+<select id="swatch-shade" style="width:100%; min-height:44px; font-size:16px; background:white; color:#32135d;">
+</select>
+
+<a id="swatch-chart" target="_blank" rel="noopener">
+View official shade chart
+</a>
+
+<figure>
+<div id="swatch-preview" style="width:100%; height:80px; border:1px solid currentColor; border-radius:8px;"></div>
+<figcaption id="swatch-caption"></figcaption>
+<p>Approximate screen color</p>
+</figure>
+
+<button class="primary" id="swatch-add" type="button">
+Add to Palette
+</button>
+
+<h3>My Palette</h3>
+<p id="swatch-status" role="status">
+Choose a shade to start your palette.
+</p>
+<ul id="swatch-palette"></ul>
+</section>
+`, () => {
+$('color-g').min = '0.01';
+$('color-g').step = 'any';
+$('dev-ratio').min = '0.01';
+$('dev-ratio').step = 'any';
+$('dev-ratio').value = '2';
+
+$('calculate').onclick = () => {
+const c = Number($('color-g').value);
+const r = Number($('dev-ratio').value);
+
+$('calc-result').textContent =
+c > 0 && r > 0
+? `Use ${c.toFixed(1)} g color + ${(c*r).toFixed(1)} g developer = ${(c*(1+r)).toFixed(1)} g total.`
+: 'Enter positive numbers for both fields.';
 };
+
+// Homework 7: DOM Color Swatch Board
+
+const colorLines = {
+'Redken Shades EQ': {
+chart: 'https://www.redkenpro.com/education/shade-charts',
+shades: [
+{code:'09V', name:'Platinum Ice', color:'#dfd5ce'},
+{code:'09N', name:'Cafe au Lait', color:'#cdb69b'},
+{code:'08N', name:'Mojave', color:'#b69a80'},
+{code:'07N', name:'Mirage', color:'#9d8068'}
+]
+},
+'Joico LumiShine Demi-Liquid': {
+chart: 'https://www.joico.com/wp-content/uploads/2024/09/lumishine-swatch-chart.pdf',
+shades: [
+{code:'9NV', name:'Natural Violet', color:'#cbbdb3'},
+{code:'6NC', name:'Natural Copper', color:'#976349'},
+{code:'6NG', name:'Natural Gold', color:'#967552'},
+{code:'10NWB', name:'Natural Warm Beige', color:'#e4cfb5'}
+]
+}
+};
+
+const brand = $('swatch-brand');
+const shade = $('swatch-shade');
+const palette = $('swatch-palette');
+
+function selectedShade() {
+return colorLines[brand.value].shades[shade.selectedIndex];
+}
+
+function previewShade() {
+const selected = selectedShade();
+
+$('swatch-preview').style.backgroundColor = selected.color;
+
+$('swatch-caption').textContent =
+selected.code + ' - ' + selected.name;
+}
+
+function populateShades() {
+shade.replaceChildren();
+
+colorLines[brand.value].shades.forEach(item => {
+const option = document.createElement('option');
+
+option.value = item.code;
+option.textContent = item.code + ' - ' + item.name;
+
+shade.appendChild(option);
+});
+
+$('swatch-chart').href = colorLines[brand.value].chart;
+
+previewShade();
+}
+
+Object.keys(colorLines).forEach(name => {
+const option = document.createElement('option');
+
+option.value = name;
+option.textContent = name;
+
+brand.appendChild(option);
+});
+
+brand.addEventListener('change', populateShades);
+shade.addEventListener('change', previewShade);
+
+populateShades();
+
+$('swatch-add').addEventListener('click', () => {
+const selected = selectedShade();
+
+const item = document.createElement('li');
+const chip = document.createElement('span');
+const remove = document.createElement('button');
+
+chip.style.display = 'inline-block';
+chip.style.width = '24px';
+chip.style.height = '24px';
+chip.style.marginRight = '10px';
+chip.style.border = '1px solid currentColor';
+chip.style.borderRadius = '5px';
+chip.style.backgroundColor = selected.color;
+
+chip.setAttribute('aria-hidden', 'true');
+
+const label = brand.value + ' - ' +
+selected.code + ' ' + selected.name;
+
+remove.type = 'button';
+remove.className = 'secondary';
+remove.textContent = 'Remove';
+remove.style.marginLeft = '10px';
+
+remove.setAttribute('aria-label', 'Remove ' + label);
+
+remove.addEventListener('click', () => {
+item.remove();
+
+$('swatch-status').textContent =
+'Swatch removed. Palette contains ' +
+palette.children.length + ' swatches.';
+
+$('swatch-add').focus();
+});
+
+item.style.marginBottom = '12px';
+
+item.appendChild(chip);
+item.appendChild(document.createTextNode(label));
+item.appendChild(remove);
+
+palette.appendChild(item);
+
+$('swatch-status').textContent =
+'Swatch added. Palette contains ' +
+palette.children.length + ' swatches.';
+});
 });
 }
+
+
  function scanner() {
 openPanel('Ingredient Scanner',`
 <p class="note">This is a manual ingredient search demo, not a verified product barcode scanner or safety assessment.</p>

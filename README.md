@@ -1,68 +1,110 @@
-# Nova Hue — Capture Your Prism
-
-## Project Overview
+Nova Hue — Capture Your Prism
+Project Overview
 Nova Hue is a website designed for cosmetologists, stylists, clients, and salon managers.
 
 The website includes three pages:
-- Home (index.html)
-- Features (features.html)
-- About / Contact (about.html)
 
-## Milestone 3 — Accessibility and Visual Design
+Home (index.html)
+Features (features.html)
+About / Contact (about.html)
+Milestone 3 — Accessibility and Visual Design
+Accessibility Improvements
+Added skip links to help keyboard users reach the main content.
+Used semantic HTML elements to organize the website.
+Added visible keyboard focus indicators.
+Added accessible navigation labels and active-page indicators.
+Added labels to contact form fields.
+Added inline form validation and error messages.
+Added responsive layouts for mobile devices.
+Added keyboard focus management and Escape-key support for popup dialogs.
+Added accessible status messages for interactive features.
+Improved navigation, button, footer, and form color contrast.
+Added reduced-motion support.
+WCAG AA Color Contrast
+Nova Hue uses purple, lavender, and white colors. Color contrast improvements were made to increase readability and support WCAG AA accessibility standards.
 
-### Accessibility Improvements
-1. Added skip links to help keyboard users reach the main content.
-2. Used semantic HTML elements to organize the website.
-3. Added visible keyboard focus indicators.
-4. Added accessible navigation labels and active-page indicators.
-5. Added labels to contact form fields.
-6. Added inline form validation and error messages.
-7. Added responsive layouts for mobile devices.
+Gestalt Design Principles
+Similarity: Feature cards use consistent colors, borders, fonts, and spacing to show that they belong together.
 
-### WCAG AA Color Contrast
-Nova Hue uses purple, lavender, and white colors.
+Proximity: Related information is grouped together, including navigation links, feature descriptions, and contact form fields.
 
-Color contrast will be checked using WAVE and the WebAIM Contrast Checker.
+Visual Design
+Nova Hue uses DM Sans and Playfair Display Google Fonts to create a consistent visual identity across all three pages.
 
-Final contrast results: Pending testing.
+Responsive Design
+The website uses CSS Grid, Flexbox, flexible sizing, and media queries to support desktop and mobile layouts.
 
-### Gestalt Design Principles
+JavaScript Interactions
+DOM Manipulation
+The interactive Color Swatch Board allows users to select professional hair color lines, preview shades, and add or remove colors from a personalized palette.
 
-**Similarity:** Feature cards use consistent colors, borders, fonts, and spacing to show that they belong together.
+JavaScript uses DOM selection, event listeners, and dynamic element creation to update the page.
 
-**Proximity:** Related information is grouped together, including navigation links, feature descriptions, and contact form fields.
-
-### Accessible Contact Form
+Accessible Contact Form
 The About / Contact page contains four required fields:
-1. Full Name
-2. Email Address
-3. Reason for Contact
-4. Your Message
 
-The form includes labels, a fieldset and legend, inline error messages, and validation feedback.
+Full Name
+Email Address
+Reason for Contact
+Your Message
+The form includes labels, a fieldset and legend, inline error messages, and validation feedback. JavaScript prevents invalid submissions and directs keyboard focus to the first invalid field.
 
 This is a demonstration form and does not send real messages.
 
-### WAVE Accessibility Audit
+API Integration
+The About / Contact page uses the GitHub API to retrieve public profile information through JavaScript fetch requests. Loading messages and error handling provide feedback to users.
 
-| Page | Errors | Contrast Errors | Status |
-|---|---|---|---|
-| Home (index.html) | 0 | 0 | Passed |
-| Features (features.html) | 0 | 0 | Passed |
-| About / Contact (about.html) | 0 | 0 | Passed |
+Additional Features
+Nova Hue includes appointment booking, a hair color formula calculator, ingredient searching, inventory tracking, client records, employee scheduling, a cash counter, expense tracking, photo previews, and reporting tools.
 
-All three pages were tested using WAVE. Accessibility and color contrast errors were corrected, resulting in zero reported errors and zero contrast errors on each page.
+These features operate as demonstrations. Selected features use local browser storage.
 
-### Final Testing Checklist
-- [x] Run WAVE on all three pages
-- [x] Fix remaining accessibility errors
-- [x] Verify WCAG AA color contrast
-- [x] Test keyboard navigation
-- [x] Test contact form validation
-- [x] Test mobile layouts
-- [x] Check all website links
-- [x] Commit final changes
+WAVE Accessibility Audit
+Previously recorded results:
 
-## Website
+Page
+
+Errors
+
+Contrast Errors
+
+Status
+
+Home (index.html)
+
+0
+
+0
+
+Passed
+
+Features (features.html)
+
+0
+
+0
+
+Passed
+
+About / Contact (about.html)
+
+0
+
+0
+
+Passed
+
+Accessibility and color contrast improvements were made following WAVE testing. Final verification is pending following the latest code updates.
+
+Final Testing Checklist
+☐ Verify WAVE results on all three pages
+☐ Verify WCAG AA color contrast
+☐ Test keyboard navigation
+☐ Test contact form validation
+☐ Test responsive layouts at 320px and 1200px
+☐ Check all website links
+☐ Commit final changes
+Website
 https://ethompson3-cmd.github.io/NOVAHUESITE-APP/
+
 

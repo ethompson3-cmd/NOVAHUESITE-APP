@@ -23,16 +23,22 @@ Added reduced-motion support.
 WCAG AA Color Contrast
 Nova Hue uses purple, lavender, and white colors. Color contrast improvements were made to increase readability and support WCAG AA accessibility standards.
 
+Final WAVE testing identified zero contrast errors across all three pages. Additional manual contrast verification is pending.
+
 Gestalt Design Principles
-Similarity: Feature cards use consistent colors, borders, fonts, and spacing to show that they belong together.
+Similarity: Feature cards use consistent colors, borders, fonts, rounded corners, and spacing to show that they belong together.
 
 Proximity: Related information is grouped together, including navigation links, feature descriptions, and contact form fields.
 
 Visual Design
 Nova Hue uses DM Sans and Playfair Display Google Fonts to create a consistent visual identity across all three pages.
 
+Rounded corners, purple backgrounds, and consistent spacing create a cohesive appearance while improving readability.
+
 Responsive Design
 The website uses CSS Grid, Flexbox, flexible sizing, and media queries to support desktop and mobile layouts.
+
+All three pages were successfully tested at screen widths of 320px and 1200px. Navigation, dropdown menus, and page layouts remained functional.
 
 JavaScript Interactions
 DOM Manipulation
@@ -49,6 +55,8 @@ Reason for Contact
 Your Message
 The form includes labels, a fieldset and legend, inline error messages, and validation feedback. JavaScript prevents invalid submissions and directs keyboard focus to the first invalid field.
 
+Manual testing confirmed that required fields display visual and written error messages when left incomplete.
+
 This is a demonstration form and does not send real messages.
 
 API Integration
@@ -59,8 +67,8 @@ Nova Hue includes appointment booking, a hair color formula calculator, ingredie
 
 These features operate as demonstrations. Selected features use local browser storage.
 
-WAVE Accessibility Audit
-Previously recorded results:
+Final WAVE Accessibility Audit
+Testing completed December 12, 2026.
 
 Page
 
@@ -68,42 +76,59 @@ Errors
 
 Contrast Errors
 
-Status
+AIM Score
 
-Home (index.html)
-
-0
-
-0
-
-Passed
-
-Features (features.html)
+Home
 
 0
 
 0
 
-Passed
+10/10
 
-About / Contact (about.html)
+Features
+
+0
+
+0
+
+10/10
+
+About / Contact
 
 0
 
 0
 
-Passed
+10/10
 
-Accessibility and color contrast improvements were made following WAVE testing. Final verification is pending following the latest code updates.
+Each page received a redundant-link alert because the Nova Hue brand link and Home navigation link lead to the same destination. This alert was reviewed and retained as an intentional navigation design choice.
 
+All three pages received the highest WAVE AIM score, with zero detected accessibility or contrast errors. Automated testing alone does not guarantee full WCAG compliance.
+
+Manual Accessibility Testing
+Manual testing confirmed:
+
+Functional skip-to-main-content links on Home and Features.
+Visible keyboard focus indicators.
+Functional keyboard navigation.
+Keyboard-accessible interactive controls.
+Escape-key support for popup dialogs.
+Keyboard focus returning to the opening control.
+Accessible contact form validation.
+Written error messages in addition to visual feedback.
+Responsive layouts at 320px and 1200px.
 Final Testing Checklist
-☐ Verify WAVE results on all three pages
-☐ Verify WCAG AA color contrast
-☐ Test keyboard navigation
-☐ Test contact form validation
-☐ Test responsive layouts at 320px and 1200px
-☐ Check all website links
-☐ Commit final changes
+☑ Verify WAVE results on all three pages.
+☑ Verify zero detected WAVE contrast errors.
+☑ Test keyboard navigation.
+☑ Test contact form validation.
+☑ Test responsive layouts at 320px and 1200px.
+☑ Test dropdown menus.
+☑ Test keyboard accessibility of popup dialogs.
+☐ Complete independent WCAG AA color contrast verification.
+☐ Check all website links.
+☐ Commit final changes.
 Website
 https://ethompson3-cmd.github.io/NOVAHUESITE-APP/
 

@@ -967,7 +967,17 @@ border-radius: 8px;
 color: #ffffff;
 text-decoration: underline;
 }
-
+/* Mobile Client dropdown fix */
+@media (max-width: 400px) {
+  #client-dropdown {
+    right: auto;
+    left: 0;
+    min-width: 0;
+    width: 240px;
+    max-width: calc(100vw - 48px);
+    box-sizing: border-box;
+  }
+}
 
 
 

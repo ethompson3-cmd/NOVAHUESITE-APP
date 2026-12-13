@@ -970,8 +970,8 @@ text-decoration: underline;
 /* Mobile Client dropdown fix */
 @media (max-width: 400px) {
   #client-dropdown {
-    right: auto;
-    left: 0;
+    right: auto!important;
+    left: 0 !important;
     min-width: 0;
     width: 240px;
     max-width: calc(100vw - 48px);

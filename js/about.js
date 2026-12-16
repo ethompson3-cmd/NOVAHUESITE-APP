@@ -21,8 +21,6 @@ profileLink.hidden = false;
 profileStatus.textContent = 'Could not load the GitHub profile. Please try again.';
 }
 });
-</script>
-<script>
 'use strict';
 
 const contactForm = document.getElementById('contact-form');

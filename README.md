@@ -172,6 +172,8 @@ index.html — Home page
 features.html — Features page
 about.html — About / Contact page
 css/style.css — Main stylesheet
+js/script.js / main javascript interactions
+js/about.js / contact form validation
 README.md — Project documentation
 The main stylesheet was moved into a dedicated CSS folder using a separate GitHub branch and pull request.
 
@@ -185,7 +187,7 @@ Nova Hue is deployed through GitHub Pages.
 All three website pages were checked following the file organization changes to confirm that navigation, styling, and page functionality remained intact.
 
 Final Testing Checklist
-Final manual testing was performed on December 13, 2026.
+Final manual testing was performed on December 16, 2026.
 
 ☑ Verify WAVE results on all three pages.
 ☑ Verify zero detected WAVE accessibility errors.
@@ -200,6 +202,7 @@ Final manual testing was performed on December 13, 2026.
 ☑ Organize the CSS file into a dedicated folder.
 ☑ Merge file organization changes into the main branch.
 ☑ Verify live website functionality following deployment.
+- [x} javascript files were separated, linked correctly,and tested successfully
 Conclusion
 Nova Hue demonstrates my growth in HTML, CSS, JavaScript, accessibility, responsive web design, file organization, and website deployment.
 

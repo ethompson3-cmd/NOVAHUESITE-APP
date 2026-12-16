@@ -1385,6 +1385,11 @@ padding-top: 20px;
 padding: 20px;
 }
 }
-
+/*About Page Footer */
+.about-footer,
+.about-footer p {
+  background-color: #211433;
+  color:#ffffff;
+}
 
 

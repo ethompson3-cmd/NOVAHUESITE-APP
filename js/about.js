@@ -22,8 +22,6 @@ profileStatus.textContent = 'Could not load the GitHub profile. Please try again
 }
 });
 </script>
-
-
 <script>
 'use strict';
 

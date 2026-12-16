@@ -22,13 +22,7 @@ profileStatus.textContent = 'Could not load the GitHub profile. Please try again
 }
 });
 </script>
-</main>
 
-<footer class="about-footer" style="background-color:#211433; color:#ffffff;">
-<p style="color:#ffffff; background-color:#211433;">
-  © Nova Hue · Capture Your Prism
-</p>
-</footer>
 
 <script>
 'use strict';

@@ -202,7 +202,7 @@ Final manual testing was performed on December 16, 2026.
 ☑ Organize the CSS file into a dedicated folder.
 ☑ Merge file organization changes into the main branch.
 ☑ Verify live website functionality following deployment.
-- [x]javascript files were separated, linked correctly,and tested successfully
+- [x] javascript files were separated, linked correctly,and tested successfully
 Conclusion
 Nova Hue demonstrates my growth in HTML, CSS, JavaScript, accessibility, responsive web design, file organization, and website deployment.
 
